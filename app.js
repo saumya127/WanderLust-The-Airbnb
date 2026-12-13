@@ -1,6 +1,3 @@
-if (process.env.NODE_ENV !== "production") {
-    require("dotenv").config();
-}
 
 const express = require("express");
 const app = express();
@@ -19,7 +16,7 @@ const ExpressError = require("./utils/ExpressError.js");
 const listingsRouter = require("./routes/listing.js");
 const reviewsRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
-
+const dotenv = require("dotenv")
 const db_URL = process.env.MONGO_URL || "mongodb://127.0.0.1:27017/wanderLust";
 const PORT = process.env.PORT || 8080;
 
@@ -47,7 +44,7 @@ app.use(express.static(path.join(__dirname, "/public")));
 const store = MongoStore.create({
     mongoUrl: db_URL,
     cryptoAdapter: createWebCryptoAdapter({
-        secret: process.env.SECRET || "mysupersecretcode",
+        secret: process.env.SECRET,
     }),
     touchAfter: 24 * 3600,
 });
@@ -58,7 +55,7 @@ store.on("error", (err) => {
 
 const sessionOptions = {
     store,
-    secret: process.env.SECRET || "mysupersecretcode",
+    secret: process.env.SECRET,
     resave: false,
     saveUninitialized: true,
     cookie: {
